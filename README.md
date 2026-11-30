@@ -1,6 +1,6 @@
 # Songbook
 
-Eine kleine statische Website mit Titelsuche, kombinierbaren Filtern für Genre und Anlass und direkt verlinkbaren Liedtexten. Die Übersicht ist alphabetisch sortiert.
+Eine kleine statische Website mit Volltextsuche über Titel, Interpret, Liedtext und Kategorien, kombinierbaren Filtern für Genre und Anlass und direkt verlinkbaren Liedtexten. Die Übersicht ist alphabetisch sortiert.
 
 ## Lokal öffnen
 
@@ -19,6 +19,8 @@ Die Listen unter `filterOptions` legen die angebotenen Filterbegriffe fest. Zus�
 Mit `isNew: true` erscheint ein Song unter **Noviteti**, zusätzlich zu seinem Genre und den anderen Filtern.
 
 Mit dem optionalen Feld `phases` kann ein Song für mehrere Momente im Set markiert werden, zum Beispiel `phases: ["Hauptteil", "Tanzparty"]`. Die Reihenfolge im Set wird davon unabhängig festgelegt.
+
+Mit dem optionalen Feld `artist` hinterlegst du den Interpreten. Die Suche findet auch einzelne Wörter aus Strophe oder Refrain und funktioniert ohne Akzente.
 
 ## Auf GitHub Pages veröffentlichen
 

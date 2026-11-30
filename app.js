@@ -1,5 +1,9 @@
 const collator = new Intl.Collator("de", { sensitivity: "base" });
 const sortedSongs = [...songs].sort((a, b) => collator.compare(a.title, b.title));
+const searchIndex = new Map(sortedSongs.map(song => [song, normalize([
+  song.title, song.artist, song.lyrics, song.genre, ...song.occasions,
+  ...(song.phases ?? []), song.rhythm, song.meter,
+].join(" "))]));
 const catalog = document.querySelector("#catalog");
 const reader = document.querySelector("#reader");
 const search = document.querySelector("#search");
@@ -43,7 +47,13 @@ function renderTags(container, song) {
   const occasions = document.createElement("span");
   occasions.textContent = song.occasions.join(" · ");
   container.classList.add("tags");
-  container.replaceChildren(voice, genreTag);
+  container.replaceChildren();
+  if (song.artist) {
+    const artist = document.createElement("span");
+    artist.textContent = song.artist;
+    container.append(artist);
+  }
+  container.append(voice, genreTag);
   for (const value of [song.rhythm, song.meter]) {
     if (!value) continue;
     const badge = document.createElement("span");
@@ -67,13 +77,14 @@ function renderTags(container, song) {
 }
 
 function normalize(text) {
-  return text.toLocaleLowerCase("de").normalize("NFD").replace(/\p{M}/gu, "");
+  return text.toLocaleLowerCase("de").normalize("NFD").replace(/\p{M}/gu, "")
+    .replaceAll("đ", "d").replaceAll("ß", "ss");
 }
 
 function renderCatalog() {
-  const query = normalize(search.value.trim());
+  const terms = normalize(search.value).match(/[\p{L}\p{N}]+/gu) ?? [];
   const matches = sortedSongs.filter(song =>
-    normalize(song.title).includes(query) &&
+    terms.every(term => searchIndex.get(song).includes(term)) &&
     (!genre.value || song.genre === genre.value) &&
     (!occasion.value || song.occasions.includes(occasion.value)) &&
     (!phase.value || song.phases?.includes(phase.value)) &&
