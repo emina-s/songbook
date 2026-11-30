@@ -1,3 +1,11 @@
+// Weitere Begriffe können hier oder direkt bei einem Song ergänzt werden.
+const filterOptions = {
+  genres: ["Narodna", "Etno", "Sevdah", "International", "Turbo-folk", "Pop/Rock", "Zabavna", "Balade"],
+  occasions: ["Rođendan", "Svadba", "Akustika", "Klub", "Veselje", "Koncert"],
+  rhythms: ["Orijentalni", "Disko", "Rumba", "Kolo"],
+  meters: ["2/4", "3/4", "4/4", "6/8", "7/8", "9/8"],
+};
+
 const songs = [
   {
     id: "lichter-im-hafen",
@@ -5,8 +13,8 @@ const songs = [
     rhythm: "Walzer",
     meter: "3/4",
     title: "Lichter im Hafen",
-    genre: "Folk",
-    occasions: ["Konzert", "Lagerfeuer"],
+    genre: "Etno",
+    occasions: ["Koncert", "Akustika"],
     lyrics: `Strophe
 Die Lichter im Hafen zittern im Wind,
 ein Boot zieht vorbei, so leise es kann.
@@ -25,8 +33,8 @@ bis der Wind sich wieder dreht.`,
     rhythm: "Rumba",
     meter: "4/4",
     title: "Ein Platz für zwei",
-    genre: "Pop",
-    occasions: ["Hochzeit", "Konzert"],
+    genre: "Pop/Rock",
+    occasions: ["Svadba", "Koncert"],
     lyrics: `Strophe
 Wir rücken die Stühle zusammen,
 die Sonne wandert durchs Zimmer.
@@ -42,11 +50,11 @@ bleibt immer ein Platz für zwei.`,
   {
     id: "heute-bleibt-das-fenster-offen",
     vocals: "frau",
-    rhythm: "Discofox",
+    rhythm: "Disko",
     meter: "4/4",
     title: "Heute bleibt das Fenster offen",
-    genre: "Pop",
-    occasions: ["Geburtstag", "Sommerfest"],
+    genre: "Pop/Rock",
+    occasions: ["Rođendan", "Veselje"],
     lyrics: `Strophe
 Kuchenduft im Treppenhaus,
 die Nachbarn schauen kurz heraus.

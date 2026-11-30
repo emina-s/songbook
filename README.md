@@ -14,6 +14,8 @@ Das optionale Feld `vocals` legt die Kennzeichnung fest. Verwende `frau`, `mann`
 
 Die optionalen Felder `rhythm` und `meter` speichern den Rhythmus und die Taktart der gespielten Version, zum Beispiel `"Rumba"` und `"4/4"`. Die Filter lassen sich miteinander und mit Gesang, Genre und Anlass kombinieren. Die drei Beispiele enthalten Musterwerte.
 
+Die Listen unter `filterOptions` legen die angebotenen Filterbegriffe fest. Zusätzliche Begriffe in Song-Einträgen erscheinen automatisch in der Auswahl. `Dueti` ist die Gesangsbesetzung `duett`. Mehrere Anlässe können gemeinsam hinterlegt werden. `Akustika` bezeichnet hier das Auftrittsformat und steht bei den Anlässen.
+
 ## Auf GitHub Pages veröffentlichen
 
 1. Lade die entpackten Dateien direkt in das Hauptverzeichnis eines GitHub-Repositorys.

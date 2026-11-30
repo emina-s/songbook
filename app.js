@@ -6,7 +6,7 @@ const search = document.querySelector("#search");
 const genre = document.querySelector("#genre");
 const occasion = document.querySelector("#occasion");
 const vocals = document.querySelector("#vocals");
-const vocalLabels = new Map([["frau", "Frau"], ["mann", "Mann"], ["duett", "Duett"], ["offen", "Offen"]]);
+const vocalLabels = new Map([["frau", "Frau"], ["mann", "Mann"], ["duett", "Dueti"], ["offen", "Offen"]]);
 const rhythm = document.querySelector("#rhythm");
 const meter = document.querySelector("#meter");
 const results = document.querySelector("#results");
@@ -111,13 +111,15 @@ function renderView() {
   songTitle.focus();
 }
 
-addOptions(genre, songs.map(song => song.genre));
-addOptions(occasion, songs.flatMap(song => song.occasions));
+addOptions(genre, [...filterOptions.genres, ...songs.map(song => song.genre)]);
+addOptions(occasion, [...filterOptions.occasions, ...songs.flatMap(song => song.occasions)]);
 for (const [value, label] of vocalLabels) {
-  if (songs.some(song => vocalType(song) === value)) vocals.add(new Option(label, value));
+  vocals.add(new Option(label, value));
 }
-addOptions(rhythm, songs.map(song => song.rhythm).filter(Boolean));
-addOptions(meter, songs.map(song => song.meter).filter(Boolean));
+addOptions(rhythm, [...filterOptions.rhythms, ...songs.map(song => song.rhythm).filter(Boolean)]);
+for (const value of new Set([...filterOptions.meters, ...songs.map(song => song.meter).filter(Boolean)])) {
+  meter.add(new Option(value, value));
+}
 rhythm.addEventListener("change", renderCatalog);
 meter.addEventListener("change", renderCatalog);
 vocals.addEventListener("change", renderCatalog);
