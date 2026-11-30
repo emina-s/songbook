@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Songbook</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="songs.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap"><h1>Songbook</h1></div></header>
+  <main class="wrap">
+    <section id="catalog" aria-label="Songübersicht">
+      <div class="filters">
+        <label>Titel suchen<input id="search" type="search" placeholder="Songtitel eingeben"></label>
+        <label>Genre<select id="genre"><option value="">Alle Genres</option></select></label>
+        <label>Anlass<select id="occasion"><option value="">Alle Anlässe</option></select></label>
+        <label>Gesang<select id="vocals"><option value="">Alle Besetzungen</option></select></label>
+        <label>Rhythmus<select id="rhythm"><option value="">Alle Rhythmen</option></select></label>
+        <label>Taktart<select id="meter"><option value="">Alle Taktarten</option></select></label>
+      </div>
+      <p id="count" role="status"></p>
+      <ul id="results"></ul>
+    </section>
+    <article id="reader" hidden>
+      <a href="#" class="back">Zur Songübersicht</a>
+      <h2 tabindex="-1" id="song-title"></h2>
+      <div class="meta" id="song-tags"></div>
+      <div id="lyrics"></div>
+    </article>
+    <noscript>Bitte aktiviere JavaScript, um die Songs anzuzeigen.</noscript>
+  </main>
+</body>
+</html>
