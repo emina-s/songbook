@@ -1,6 +1,6 @@
 // Weitere Begriffe können hier oder direkt bei einem Song ergänzt werden.
 const filterOptions = {
-  genres: ["Narodna", "Etno", "Sevdah", "International", "Turbo-folk", "Pop/Rock", "Zabavna", "Balade"],
+  genres: ["Narodna", "Etno", "Ex-Yu Rock", "Sevdah", "International", "Turbo-folk", "Pop/Rock", "Zabavna", "Balade"],
   occasions: ["Rođendan", "Svadba", "Akustika", "Klub", "Veselje", "Koncert"],
   rhythms: ["Orijentalni", "Disko", "Rumba", "Kolo"],
   meters: ["2/4", "3/4", "4/4", "6/8", "7/8", "9/8"],

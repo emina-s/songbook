@@ -9,6 +9,7 @@ const vocals = document.querySelector("#vocals");
 const vocalLabels = new Map([["frau", "Frau"], ["mann", "Mann"], ["duett", "Dueti"], ["offen", "Offen"]]);
 const rhythm = document.querySelector("#rhythm");
 const meter = document.querySelector("#meter");
+const newSongs = document.querySelector("#new-songs");
 const results = document.querySelector("#results");
 const count = document.querySelector("#count");
 const songTitle = document.querySelector("#song-title");
@@ -49,6 +50,12 @@ function renderTags(container, song) {
     badge.textContent = value;
     container.append(badge);
   }
+  if (song.isNew === true) {
+    const badge = document.createElement("span");
+    badge.className = "tag beat";
+    badge.textContent = "Noviteti";
+    container.append(badge);
+  }
   container.append(occasions);
 }
 
@@ -64,7 +71,8 @@ function renderCatalog() {
     (!occasion.value || song.occasions.includes(occasion.value)) &&
     (!vocals.value || vocalType(song) === vocals.value) &&
     (!rhythm.value || song.rhythm === rhythm.value) &&
-    (!meter.value || song.meter === meter.value)
+    (!meter.value || song.meter === meter.value) &&
+    (!newSongs.checked || song.isNew === true)
   );
 
   count.textContent = matches.length === 0
@@ -120,6 +128,7 @@ addOptions(rhythm, [...filterOptions.rhythms, ...songs.map(song => song.rhythm).
 for (const value of new Set([...filterOptions.meters, ...songs.map(song => song.meter).filter(Boolean)])) {
   meter.add(new Option(value, value));
 }
+newSongs.addEventListener("change", renderCatalog);
 rhythm.addEventListener("change", renderCatalog);
 meter.addEventListener("change", renderCatalog);
 vocals.addEventListener("change", renderCatalog);

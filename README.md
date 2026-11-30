@@ -16,6 +16,8 @@ Die optionalen Felder `rhythm` und `meter` speichern den Rhythmus und die Taktar
 
 Die Listen unter `filterOptions` legen die angebotenen Filterbegriffe fest. Zusätzliche Begriffe in Song-Einträgen erscheinen automatisch in der Auswahl. `Dueti` ist die Gesangsbesetzung `duett`. Mehrere Anlässe können gemeinsam hinterlegt werden. `Akustika` bezeichnet hier das Auftrittsformat und steht bei den Anlässen.
 
+Mit `isNew: true` erscheint ein Song unter **Noviteti**, zusätzlich zu seinem Genre und den anderen Filtern.
+
 ## Auf GitHub Pages veröffentlichen
 
 1. Lade die entpackten Dateien direkt in das Hauptverzeichnis eines GitHub-Repositorys.
