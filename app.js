@@ -5,6 +5,7 @@ const reader = document.querySelector("#reader");
 const search = document.querySelector("#search");
 const genre = document.querySelector("#genre");
 const occasion = document.querySelector("#occasion");
+const phase = document.querySelector("#phase");
 const vocals = document.querySelector("#vocals");
 const vocalLabels = new Map([["frau", "Frau"], ["mann", "Mann"], ["duett", "Dueti"], ["offen", "Offen"]]);
 const rhythm = document.querySelector("#rhythm");
@@ -50,6 +51,12 @@ function renderTags(container, song) {
     badge.textContent = value;
     container.append(badge);
   }
+  for (const value of song.phases ?? []) {
+    const badge = document.createElement("span");
+    badge.className = "tag beat";
+    badge.textContent = value;
+    container.append(badge);
+  }
   if (song.isNew === true) {
     const badge = document.createElement("span");
     badge.className = "tag beat";
@@ -69,6 +76,7 @@ function renderCatalog() {
     normalize(song.title).includes(query) &&
     (!genre.value || song.genre === genre.value) &&
     (!occasion.value || song.occasions.includes(occasion.value)) &&
+    (!phase.value || song.phases?.includes(phase.value)) &&
     (!vocals.value || vocalType(song) === vocals.value) &&
     (!rhythm.value || song.rhythm === rhythm.value) &&
     (!meter.value || song.meter === meter.value) &&
@@ -128,6 +136,10 @@ addOptions(rhythm, [...filterOptions.rhythms, ...songs.map(song => song.rhythm).
 for (const value of new Set([...filterOptions.meters, ...songs.map(song => song.meter).filter(Boolean)])) {
   meter.add(new Option(value, value));
 }
+for (const value of new Set([...filterOptions.phases, ...songs.flatMap(song => song.phases ?? [])])) {
+  phase.add(new Option(value, value));
+}
+phase.addEventListener("change", renderCatalog);
 newSongs.addEventListener("change", renderCatalog);
 rhythm.addEventListener("change", renderCatalog);
 meter.addEventListener("change", renderCatalog);

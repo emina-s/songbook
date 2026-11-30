@@ -2,6 +2,7 @@
 const filterOptions = {
   genres: ["Narodna", "Etno", "Ex-Yu Rock", "Sevdah", "International", "Turbo-folk", "Pop/Rock", "Zabavna", "Balade"],
   occasions: ["Rođendan", "Svadba", "Akustika", "Klub", "Veselje", "Koncert"],
+  phases: ["Start", "Hauptteil", "Tanzparty", "Torte", "Schluss"],
   rhythms: ["Orijentalni", "Disko", "Rumba", "Kolo"],
   meters: ["2/4", "3/4", "4/4", "6/8", "7/8", "9/8"],
 };
@@ -10,6 +11,7 @@ const songs = [
   {
     id: "lichter-im-hafen",
     vocals: "mann",
+    phases: ["Start", "Schluss"],
     rhythm: "Walzer",
     meter: "3/4",
     title: "Lichter im Hafen",
@@ -30,6 +32,7 @@ bis der Wind sich wieder dreht.`,
   {
     id: "ein-platz-fuer-zwei",
     vocals: "duett",
+    phases: ["Hauptteil", "Tanzparty"],
     rhythm: "Rumba",
     meter: "4/4",
     title: "Ein Platz für zwei",
@@ -50,6 +53,7 @@ bleibt immer ein Platz für zwei.`,
   {
     id: "heute-bleibt-das-fenster-offen",
     vocals: "frau",
+    phases: ["Hauptteil", "Tanzparty", "Torte"],
     rhythm: "Disko",
     meter: "4/4",
     title: "Heute bleibt das Fenster offen",

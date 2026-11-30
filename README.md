@@ -18,6 +18,8 @@ Die Listen unter `filterOptions` legen die angebotenen Filterbegriffe fest. Zus�
 
 Mit `isNew: true` erscheint ein Song unter **Noviteti**, zusätzlich zu seinem Genre und den anderen Filtern.
 
+Mit dem optionalen Feld `phases` kann ein Song für mehrere Momente im Set markiert werden, zum Beispiel `phases: ["Hauptteil", "Tanzparty"]`. Die Reihenfolge im Set wird davon unabhängig festgelegt.
+
 ## Auf GitHub Pages veröffentlichen
 
 1. Lade die entpackten Dateien direkt in das Hauptverzeichnis eines GitHub-Repositorys.
