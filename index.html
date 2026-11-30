@@ -11,9 +11,11 @@
 <body>
   <header><div class="wrap"><h1>Songbook</h1></div></header>
   <main class="wrap">
+    <div class="search-bar">
+      <label>Songbook durchsuchen<input id="search" type="search" placeholder="Titel, Interpret oder Textzeile"></label>
+    </div>
     <section id="catalog" aria-label="Songübersicht">
       <div class="filters">
-        <label>Songbook durchsuchen<input id="search" type="search" placeholder="Titel, Interpret oder Textzeile"></label>
         <label>Genre<select id="genre"><option value="">Alle Genres</option></select></label>
         <label>Anlass<select id="occasion"><option value="">Alle Anlässe</option></select></label>
         <label>Setphase<select id="phase"><option value="">Alle Setphasen</option></select></label>
@@ -27,9 +29,13 @@
     </section>
     <article id="reader" hidden>
       <a href="#" class="back">Zur Songübersicht</a>
-      <h2 tabindex="-1" id="song-title"></h2>
+      <h2 tabindex="-1" id="song-title"><a href="#" id="song-title-link" title="Zur Songübersicht"></a></h2>
       <div class="meta" id="song-tags"></div>
       <div id="lyrics"></div>
+      <section id="genre-songs" aria-labelledby="genre-songs-title" hidden>
+        <h3 id="genre-songs-title"></h3>
+        <ul id="genre-songs-list"></ul>
+      </section>
     </article>
     <noscript>Bitte aktiviere JavaScript, um die Songs anzuzeigen.</noscript>
   </main>

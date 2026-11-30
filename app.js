@@ -100,17 +100,34 @@ function renderCatalog() {
 
   results.replaceChildren();
   for (const song of matches) {
-    const row = document.createElement("li");
-    const link = document.createElement("a");
-    const title = document.createElement("strong");
-    const meta = document.createElement("span");
-    link.href = "#song=" + encodeURIComponent(song.id);
-    title.textContent = song.title;
-    meta.className = "meta";
-    renderTags(meta, song);
-    link.append(title, meta);
-    row.append(link);
-    results.append(row);
+    results.append(createSongRow(song));
+  }
+}
+
+function createSongRow(song, current = false) {
+  const row = document.createElement("li");
+  const link = document.createElement("a");
+  const title = document.createElement("strong");
+  const meta = document.createElement("span");
+  link.href = "#song=" + encodeURIComponent(song.id);
+  if (current) link.setAttribute("aria-current", "page");
+  title.textContent = song.title;
+  meta.className = "meta";
+  renderTags(meta, song);
+  link.append(title, meta);
+  row.append(link);
+  return row;
+}
+
+function renderGenreSongs(song) {
+  const section = document.querySelector("#genre-songs");
+  const list = document.querySelector("#genre-songs-list");
+  section.hidden = !song.genre;
+  list.replaceChildren();
+  if (!song.genre) return;
+  document.querySelector("#genre-songs-title").textContent = "Alle Songs aus " + song.genre;
+  for (const candidate of sortedSongs.filter(item => item.genre === song.genre)) {
+    list.append(createSongRow(candidate, candidate === song));
   }
 }
 
@@ -123,7 +140,7 @@ function renderView() {
   document.title = song ? song.title + " · Songbook" : "Songbook";
 
   if (!song) {
-    if (previous) {
+    if (previous && document.activeElement !== search) {
       const previousLink = [...results.querySelectorAll("a")].find(link =>
         link.hash === "#song=" + encodeURIComponent(previous.id)
       );
@@ -132,10 +149,12 @@ function renderView() {
     return;
   }
 
-  songTitle.textContent = song.title;
+  document.querySelector("#song-title-link").textContent = song.title;
+  renderGenreSongs(song);
   renderTags(document.querySelector("#song-tags"), song);
   document.querySelector("#lyrics").textContent = song.lyrics;
-  songTitle.focus();
+  window.scrollTo(0, 0);
+  songTitle.focus({ preventScroll: true });
 }
 
 addOptions(genre, [...filterOptions.genres, ...songs.map(song => song.genre)]);
@@ -155,7 +174,10 @@ newSongs.addEventListener("change", renderCatalog);
 rhythm.addEventListener("change", renderCatalog);
 meter.addEventListener("change", renderCatalog);
 vocals.addEventListener("change", renderCatalog);
-search.addEventListener("input", renderCatalog);
+search.addEventListener("input", () => {
+  renderCatalog();
+  if (activeSong) location.hash = "";
+});
 genre.addEventListener("change", renderCatalog);
 occasion.addEventListener("change", renderCatalog);
 window.addEventListener("hashchange", renderView);
