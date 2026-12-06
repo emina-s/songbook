@@ -15,6 +15,7 @@ const songs = [
     rhythm: "Walzer",
     meter: "3/4",
     title: "Lichter im Hafen",
+    artist: "Hafenlichter (Beispiel)",
     genre: "Etno",
     occasions: ["Koncert", "Akustika"],
     lyrics: `Strophe
@@ -36,6 +37,7 @@ bis der Wind sich wieder dreht.`,
     rhythm: "Rumba",
     meter: "4/4",
     title: "Ein Platz für zwei",
+    artist: "Abendduo (Beispiel)",
     genre: "Pop/Rock",
     occasions: ["Svadba", "Koncert"],
     lyrics: `Strophe
@@ -57,6 +59,7 @@ bleibt immer ein Platz für zwei.`,
     rhythm: "Disko",
     meter: "4/4",
     title: "Heute bleibt das Fenster offen",
+    artist: "Sommerklang (Beispiel)",
     genre: "Pop/Rock",
     occasions: ["Rođendan", "Veselje"],
     lyrics: `Strophe
