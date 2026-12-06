@@ -13,7 +13,9 @@
   <main class="wrap">
     <div class="search-bar">
       <label>Songbook durchsuchen<input id="search" type="search" placeholder="Titel, Interpret oder Textzeile"></label>
+      <button id="add-song" type="button">＋ Neuer Song</button>
     </div>
+    <button id="open-sets" type="button">Meine Setlisten</button>
     <section id="catalog" aria-label="Songübersicht">
       <div class="filters">
         <label>Genre<select id="genre"><option value="">Alle Genres</option></select></label>
@@ -23,20 +25,88 @@
         <label>Rhythmus<select id="rhythm"><option value="">Alle Rhythmen</option></select></label>
         <label>Taktart<select id="meter"><option value="">Alle Taktarten</option></select></label>
       </div>
-      <label class="new-filter"><input id="new-songs" type="checkbox"> Nur Noviteti</label>
+      <div class="artist-register">
+        <label>Repertoirebereich<select id="repertoire"><option value="">Alle Bereiche, getrennt</option><option>Narodna</option><option>Zabavna</option><option>Weitere</option></select></label>
+        <nav id="alphabet" aria-label="Interpreten nach Anfangsbuchstaben"></nav>
+      </div>
       <p id="count" role="status"></p>
-      <ul id="results"></ul>
+      <div id="results"></div>
     </section>
     <article id="reader" hidden>
       <a href="#" class="back">Zur Songübersicht</a>
       <h2 tabindex="-1" id="song-title"><a href="#" id="song-title-link" title="Zur Songübersicht"></a></h2>
+      <div id="visible-vocal-keys" aria-label="Tonarten"></div>
+      <p class="meta" id="arrangement-key" aria-live="polite"></p>
       <div class="meta" id="song-tags"></div>
+      <button id="edit-song" type="button">Song bearbeiten</button>
+      <button id="edit-filters" type="button">Filter anpassen</button>
+      <button id="song-to-set" type="button">Zur Setliste hinzufügen</button>
+      <div id="arrangement-tools">
+        <label>Ansicht<select id="arrangement"><option value="text">Nur Text</option><option id="chord-view-option" value="chords" disabled>Mit Akkorden</option></select></label>
+        <label id="vocal-key-label" hidden>Gesangstonart<select id="vocal-key"></select></label>
+        <div class="transpose-buttons" role="group" aria-label="Tonart in Halbtonschritten ändern">
+          <button type="button" id="transpose-down" aria-label="Einen Halbton tiefer">−</button>
+          <button type="button" id="transpose-up" aria-label="Einen Halbton höher">+</button>
+          <button type="button" id="transpose-reset">Original</button>
+        </div>
+        <button type="button" id="edit-chords">Akkorde hinzufügen</button>
+        <button type="button" id="song-pdf">Als PDF speichern</button>
+      </div>
+      <p class="meta" id="chord-key-note" hidden></p>
       <div id="lyrics"></div>
+      <p class="meta" id="song-source"></p>
+      <div id="song-variants"></div>
+      <form id="rehearsal-notes">
+        <label>Probennotizen<textarea id="rehearsal-text" rows="4" placeholder="z. B. MIDI-Datei prüfen oder Übergang zum Refrain ändern"></textarea></label>
+        <div class="note-actions">
+          <button type="submit">Notiz speichern</button>
+          <span id="rehearsal-status" role="status"></span>
+        </div>
+      </form>
       <section id="genre-songs" aria-labelledby="genre-songs-title" hidden>
         <h3 id="genre-songs-title"></h3>
         <ul id="genre-songs-list"></ul>
       </section>
     </article>
+    <dialog id="song-editor">
+      <form id="edit-form">
+        <h2 id="editor-title">Song bearbeiten</h2>
+        <fieldset class="editor-section" id="editor-song-fields">
+        <label>Titel<input name="title" required maxlength="200"></label>
+        <label>Interpret<input name="artist" maxlength="200"></label>
+        <label>Tonart für Frau<input name="tonartFrau" maxlength="60" placeholder="z. B. D-Moll"></label>
+        <label>Tonart für Mann<input name="tonartMann" maxlength="60" placeholder="z. B. F#m"></label>
+        <p class="meta" id="legacy-key" hidden></p>
+        <label>Liedtext<textarea name="lyrics" rows="12"></textarea></label>
+        </fieldset>
+        <fieldset class="editor-section" id="editor-chord-fields" hidden disabled>
+        <label>Akkord-Ausgangstonart<input name="chordKey" maxlength="60" placeholder="Tonart der eingetragenen Akkorde"></label>
+        <label>Text mit Akkorden<textarea id="chord-lyrics" name="chordLyrics" rows="10" placeholder="[Dm]Erste Zeile [A7]geht weiter"></textarea></label>
+        <p class="meta">Setze Akkorde in eckige Klammern direkt vor das passende Wort, zum Beispiel [Dm] oder [G/B].</p>
+        </fieldset>
+        <fieldset class="editor-section" id="editor-filter-fields" hidden disabled>
+        <label>Gesang<select name="vocals"></select></label>
+        <div id="editor-categories"></div>
+        </fieldset>
+        <p id="editor-error" role="alert"></p>
+        <div class="editor-actions"><button type="button" id="cancel-edit">Abbrechen</button><button type="submit">Speichern</button></div>
+      </form>
+    </dialog>
+    <dialog id="set-dialog">
+      <h2>Meine Setlisten</h2>
+      <form id="create-set">
+        <label>Neue Setliste<input id="set-name" required maxlength="100" placeholder="z. B. Hochzeit – Abendset"></label>
+        <button type="submit">Setliste anlegen</button>
+      </form>
+      <label>Setliste<select id="set-choice"></select></label>
+      <div id="set-add-controls" hidden>
+        <label>Song aus dem Songbook<select id="set-song"></select></label>
+        <button id="append-song" type="button">Song hinzufügen</button>
+      </div>
+      <p id="set-notice" role="status"></p>
+      <ol id="set-tracks"></ol>
+      <button id="close-sets" type="button">Schließen</button>
+    </dialog>
     <noscript>Bitte aktiviere JavaScript, um die Songs anzuzeigen.</noscript>
   </main>
 </body>
